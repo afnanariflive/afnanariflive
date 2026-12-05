@@ -4,11 +4,61 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10100f">
+    <meta name="author" content="Afnan Arif">
     <meta
       name="description"
-      content="Afnan Arif is a software developer in Dubai, building thoughtful web and digital experiences."
+      content="Afnan Arif is a Dubai-based software developer and Computer Science student at Murdoch University Dubai. View experience, skills, education, and CV."
     >
     <title>Afnan Arif — Software Developer</title>
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Afnan Arif — Software Developer">
+    <meta
+      property="og:description"
+      content="Afnan Arif is a Dubai-based software developer and Computer Science student at Murdoch University Dubai."
+    >
+    <meta property="profile:first_name" content="Afnan">
+    <meta property="profile:last_name" content="Arif">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Afnan Arif — Software Developer">
+    <meta
+      name="twitter:description"
+      content="Software developer and Computer Science student in Dubai, UAE."
+    >
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Afnan Arif",
+        "jobTitle": "Software Developer Intern",
+        "description": "A software developer and Computer Science student based in Dubai, UAE, interested in web development and digital products.",
+        "email": "afnanariflive@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dubai",
+          "addressCountry": "AE"
+        },
+        "affiliation": {
+          "@type": "EducationalOrganization",
+          "name": "Murdoch University Dubai"
+        },
+        "knowsAbout": [
+          "Software development",
+          "Web development",
+          "JavaScript",
+          "Python",
+          "Java",
+          "React",
+          "Node.js",
+          "HTML",
+          "CSS",
+          "Digital products"
+        ],
+        "sameAs": [
+          "https://github.com/afnanariflive",
+          "https://linkedin.com/in/afnan-arif"
+        ]
+      }
+    </script>
     <style>
       :root {
         color-scheme: dark;
@@ -30,10 +80,6 @@
       html {
         scroll-behavior: smooth;
         scroll-padding-top: 6rem;
-      }
-
-      main {
-        counter-reset: profile-section;
       }
 
       body {
@@ -87,8 +133,8 @@
 
       .monogram {
         display: grid;
-        width: 36px;
-        height: 36px;
+        width: 44px;
+        height: 44px;
         place-items: center;
         border: 1px solid #514660;
         border-radius: 50%;
@@ -107,6 +153,9 @@
       }
 
       .nav a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
         text-decoration: none;
       }
 
@@ -163,6 +212,9 @@
       }
 
       .hero-links a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
         text-decoration: none;
       }
 
@@ -174,6 +226,7 @@
 
       .cv-download {
         display: inline-flex;
+        min-height: 44px;
         align-items: center;
         gap: 12px;
         margin-top: 29px;
@@ -204,20 +257,10 @@
         gap: clamp(48px, 9vw, 120px);
         padding: 68px 0 72px;
         border-top: 1px solid var(--line);
-        counter-increment: profile-section;
       }
 
       .section-label {
         margin: 7px 0 0;
-      }
-
-      .section-label::before {
-        display: block;
-        margin-bottom: 14px;
-        color: var(--subtle);
-        content: "0" counter(profile-section);
-        font-size: 11px;
-        letter-spacing: 0.12em;
       }
 
       .section-content > :first-child {
@@ -353,6 +396,12 @@
         font-size: 14px;
       }
 
+      .contact-links a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+      }
+
       footer {
         display: flex;
         justify-content: space-between;
@@ -363,7 +412,7 @@
         font-size: 12px;
       }
 
-      @media (max-width: 600px) {
+      @media (max-width: 720px) {
         .shell {
           width: min(100% - 36px, 1080px);
         }
@@ -382,6 +431,10 @@
           padding: 72px 0;
         }
 
+        .hero h1 {
+          font-size: clamp(54px, 12vw, 72px);
+        }
+
         .section {
           grid-template-columns: 1fr;
           gap: 20px;
@@ -390,11 +443,6 @@
 
         .section-label {
           margin: 0;
-        }
-
-        .section-label::before {
-          display: inline;
-          margin: 0 10px 0 0;
         }
 
         .section-content p {
@@ -457,14 +505,13 @@
         <h2 class="section-label" id="about-title">A little about me</h2>
         <div class="section-content">
           <p>
-            I’m a software developer based in Dubai, interested in creating useful,
-            approachable digital experiences. My work spans web development and software,
-            with a focus on turning practical problems into clear, considered solutions.
+            Based in Dubai, UAE, Afnan Arif is a software developer and Computer Science
+            major at Murdoch University Dubai. Afnan works part-time remotely as a Software
+            Developer Intern at A5, contributing to web and digital product development.
           </p>
           <p>
-            I’m currently studying for a bachelor’s degree in Information Technology,
-            majoring in Computer Science, while gaining hands-on experience as a software
-            developer intern.
+            Afnan is interested in creating useful, approachable digital experiences and
+            turning practical problems into clear, considered solutions.
           </p>
         </div>
       </section>
