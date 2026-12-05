@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111110">
+    <meta name="theme-color" content="#10100f">
     <meta
       name="description"
       content="Afnan Arif is a software developer in Dubai, building thoughtful web and digital experiences."
@@ -12,12 +12,12 @@
     <style>
       :root {
         color-scheme: dark;
-        --background: #111110;
-        --surface: #171716;
-        --text: #e9e7e2;
-        --muted: #9c9a94;
-        --subtle: #686761;
-        --line: #2a2926;
+        --background: #10100f;
+        --surface: #181817;
+        --text: #f0eee9;
+        --muted: #b6b3ad;
+        --subtle: #929089;
+        --line: #34332f;
         --accent: #c4a8f4;
         --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
         --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -30,6 +30,10 @@
       html {
         scroll-behavior: smooth;
         scroll-padding-top: 6rem;
+      }
+
+      main {
+        counter-reset: profile-section;
       }
 
       body {
@@ -64,16 +68,21 @@
       }
 
       .shell {
-        width: min(100% - 48px, 920px);
+        width: min(100% - 64px, 1080px);
         margin-inline: auto;
       }
 
       .topbar {
+        position: sticky;
+        z-index: 5;
+        top: 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
         min-height: 82px;
         border-bottom: 1px solid var(--line);
+        background: rgb(16 16 15 / 92%);
+        backdrop-filter: blur(16px);
       }
 
       .monogram {
@@ -91,9 +100,9 @@
 
       .nav {
         display: flex;
-        gap: clamp(18px, 4vw, 38px);
+        gap: clamp(22px, 4vw, 44px);
         color: var(--muted);
-        font-size: 12px;
+        font-size: 13px;
         letter-spacing: 0.04em;
       }
 
@@ -103,43 +112,43 @@
 
       .hero {
         display: flex;
-        min-height: 510px;
+        min-height: 590px;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 88px 0 96px;
+        padding: 96px 0 108px;
         text-align: center;
       }
 
       .eyebrow,
       .section-label {
         color: var(--accent);
-        font-size: 10px;
+        font-size: 11px;
         font-weight: 600;
         letter-spacing: 0.2em;
         text-transform: uppercase;
       }
 
       .hero h1 {
-        margin: 20px 0 13px;
+        margin: 24px 0 18px;
         font-family: var(--serif);
-        font-size: clamp(54px, 10vw, 88px);
+        font-size: clamp(72px, 8vw, 112px);
         font-weight: 400;
         letter-spacing: -0.055em;
         line-height: 1;
       }
 
       .hero-copy {
-        max-width: 510px;
+        max-width: 620px;
         margin: 8px 0 0;
         color: var(--muted);
-        font-size: clamp(15px, 2.4vw, 18px);
+        font-size: clamp(17px, 2vw, 20px);
       }
 
       .location {
-        margin-top: 23px;
-        color: var(--subtle);
-        font-size: 12px;
+        margin-top: 19px;
+        color: var(--muted);
+        font-size: 13px;
         letter-spacing: 0.05em;
       }
 
@@ -147,10 +156,10 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 12px 25px;
-        margin-top: 30px;
+        gap: 12px 30px;
+        margin-top: 34px;
         color: var(--muted);
-        font-size: 12px;
+        font-size: 13px;
       }
 
       .hero-links a {
@@ -165,14 +174,24 @@
 
       .section {
         display: grid;
-        grid-template-columns: minmax(140px, 0.7fr) minmax(0, 2fr);
-        gap: clamp(28px, 8vw, 90px);
-        padding: 58px 0 62px;
+        grid-template-columns: minmax(190px, 0.7fr) minmax(0, 2fr);
+        gap: clamp(48px, 9vw, 120px);
+        padding: 68px 0 72px;
         border-top: 1px solid var(--line);
+        counter-increment: profile-section;
       }
 
       .section-label {
         margin: 7px 0 0;
+      }
+
+      .section-label::before {
+        display: block;
+        margin-bottom: 14px;
+        color: var(--subtle);
+        content: "0" counter(profile-section);
+        font-size: 11px;
+        letter-spacing: 0.12em;
       }
 
       .section-content > :first-child {
@@ -180,8 +199,9 @@
       }
 
       .section-content p {
-        margin: 0 0 17px;
+        margin: 0 0 19px;
         color: var(--muted);
+        font-size: 16px;
       }
 
       .section-content strong {
@@ -190,7 +210,7 @@
       }
 
       .entry + .entry {
-        margin-top: 30px;
+        margin-top: 34px;
       }
 
       .entry-heading {
@@ -203,23 +223,34 @@
 
       .entry-heading h3 {
         margin: 0;
-        font-size: 15px;
+        font-size: 17px;
         font-weight: 500;
       }
 
       .entry-date {
         color: var(--subtle);
-        font-size: 12px;
+        font-size: 13px;
       }
 
       .entry-meta {
         margin-top: 4px !important;
-        color: var(--subtle) !important;
-        font-size: 13px;
+        color: var(--muted) !important;
+        font-size: 14px !important;
       }
 
       .entry-description {
         margin: 12px 0 0 !important;
+      }
+
+      #experience .entry {
+        padding: 22px 26px;
+        border-left: 2px solid var(--accent);
+        background: linear-gradient(105deg, rgb(196 168 244 / 7%), transparent 75%), var(--surface);
+      }
+
+      #background .entry {
+        padding-left: 20px;
+        border-left: 1px solid var(--line);
       }
 
       .tag-list {
@@ -232,11 +263,12 @@
       }
 
       .tag-list li {
-        padding: 5px 11px;
+        padding: 6px 13px;
         border: 1px solid var(--line);
         border-radius: 999px;
-        color: #c3c0b9;
-        font-size: 12px;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 13px;
       }
 
       .skill-group + .skill-group {
@@ -246,7 +278,7 @@
       .skill-group h3 {
         margin: 0 0 11px;
         color: var(--muted);
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 500;
         letter-spacing: 0.1em;
         text-transform: uppercase;
@@ -270,7 +302,7 @@
 
       .language-list span {
         color: var(--subtle);
-        font-size: 12px;
+        font-size: 13px;
         text-align: right;
       }
 
@@ -281,7 +313,7 @@
       .contact h2 {
         margin: 0 0 10px;
         font-family: var(--serif);
-        font-size: clamp(27px, 4vw, 36px);
+        font-size: clamp(30px, 4vw, 42px);
         font-weight: 400;
         letter-spacing: -0.025em;
       }
@@ -289,10 +321,10 @@
       .contact-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px 25px;
+        gap: 14px 30px;
         margin-top: 22px;
-        color: var(--muted);
-        font-size: 13px;
+        color: var(--text);
+        font-size: 14px;
       }
 
       footer {
@@ -301,13 +333,13 @@
         gap: 15px;
         padding: 22px 0 30px;
         border-top: 1px solid var(--line);
-        color: var(--subtle);
-        font-size: 11px;
+        color: var(--muted);
+        font-size: 12px;
       }
 
       @media (max-width: 600px) {
         .shell {
-          width: min(100% - 36px, 920px);
+          width: min(100% - 36px, 1080px);
         }
 
         .topbar {
@@ -315,8 +347,8 @@
         }
 
         .nav {
-          gap: 17px;
-          font-size: 11px;
+          gap: clamp(9px, 2.5vw, 17px);
+          font-size: clamp(10px, 2.8vw, 11px);
         }
 
         .hero {
@@ -332,6 +364,15 @@
 
         .section-label {
           margin: 0;
+        }
+
+        .section-label::before {
+          display: inline;
+          margin: 0 10px 0 0;
+        }
+
+        .section-content p {
+          font-size: 15px;
         }
 
         .language-list {
@@ -362,7 +403,7 @@
       <nav class="nav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
-        <a href="#background">Background</a>
+        <a href="#background">Education</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
@@ -375,7 +416,7 @@
           I build thoughtful web experiences and digital products, bringing ideas to life
           with code and care.
         </p>
-        <p class="location">Currently learning, building, and growing.</p>
+        <p class="location">Computer Science major · Murdoch University Dubai</p>
         <div class="hero-links" aria-label="Social links">
           <a href="mailto:afnanariflive@gmail.com">Email</a>
           <a href="https://github.com/afnanariflive" target="_blank" rel="noreferrer">GitHub</a>
@@ -417,7 +458,7 @@
       </section>
 
       <section class="shell section" id="background" aria-labelledby="background-title">
-        <h2 class="section-label" id="background-title">Background</h2>
+        <h2 class="section-label" id="background-title">Education</h2>
         <div class="section-content">
           <article class="entry">
             <div class="entry-heading">
@@ -447,7 +488,7 @@
         <h2 class="section-label" id="skills-title">Tools &amp; skills</h2>
         <div class="section-content">
           <div class="skill-group">
-            <h3>Languages</h3>
+            <h3>Programming languages</h3>
             <ul class="tag-list">
               <li>C</li>
               <li>C++</li>
