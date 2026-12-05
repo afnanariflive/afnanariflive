@@ -172,6 +172,32 @@
         content: "↗";
       }
 
+      .cv-download {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 29px;
+        padding: 10px 16px;
+        border: 1px solid #625477;
+        border-radius: 3px;
+        background: rgb(196 168 244 / 6%);
+        color: var(--text);
+        font-size: 13px;
+        text-decoration: none;
+        transition: background-color 160ms ease, border-color 160ms ease;
+      }
+
+      .cv-download:hover {
+        border-color: var(--accent);
+        background: rgb(196 168 244 / 12%);
+        color: var(--text);
+      }
+
+      .cv-download span {
+        color: var(--accent);
+        font-size: 16px;
+      }
+
       .section {
         display: grid;
         grid-template-columns: minmax(190px, 0.7fr) minmax(0, 2fr);
@@ -422,6 +448,9 @@
           <a href="https://github.com/afnanariflive" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://linkedin.com/in/afnan-arif" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
+        <a class="cv-download" href="./Afnan-Arif.pdf" download>
+          Download CV <span aria-hidden="true">↓</span>
+        </a>
       </section>
 
       <section class="shell section" id="about" aria-labelledby="about-title">
