@@ -1,1 +1,536 @@
-hello world
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111110">
+    <meta
+      name="description"
+      content="Afnan Arif is a software developer in Dubai, building thoughtful web and digital experiences."
+    >
+    <title>Afnan Arif — Software Developer</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --background: #111110;
+        --surface: #171716;
+        --text: #e9e7e2;
+        --muted: #9c9a94;
+        --subtle: #686761;
+        --line: #2a2926;
+        --accent: #c4a8f4;
+        --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+        --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 50% 0%, rgb(91 67 126 / 12%), transparent 36rem),
+          var(--background);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: rgb(196 168 244 / 45%);
+        text-underline-offset: 4px;
+        transition: color 160ms ease, text-decoration-color 160ms ease;
+      }
+
+      a:hover {
+        color: var(--accent);
+        text-decoration-color: currentColor;
+      }
+
+      a:focus-visible {
+        border-radius: 2px;
+        outline: 2px solid var(--accent);
+        outline-offset: 5px;
+      }
+
+      .shell {
+        width: min(100% - 48px, 920px);
+        margin-inline: auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 82px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .monogram {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border: 1px solid #514660;
+        border-radius: 50%;
+        color: var(--accent);
+        font-family: var(--serif);
+        font-size: 17px;
+        text-decoration: none;
+      }
+
+      .nav {
+        display: flex;
+        gap: clamp(18px, 4vw, 38px);
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+
+      .nav a {
+        text-decoration: none;
+      }
+
+      .hero {
+        display: flex;
+        min-height: 510px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 88px 0 96px;
+        text-align: center;
+      }
+
+      .eyebrow,
+      .section-label {
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        margin: 20px 0 13px;
+        font-family: var(--serif);
+        font-size: clamp(54px, 10vw, 88px);
+        font-weight: 400;
+        letter-spacing: -0.055em;
+        line-height: 1;
+      }
+
+      .hero-copy {
+        max-width: 510px;
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: clamp(15px, 2.4vw, 18px);
+      }
+
+      .location {
+        margin-top: 23px;
+        color: var(--subtle);
+        font-size: 12px;
+        letter-spacing: 0.05em;
+      }
+
+      .hero-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 25px;
+        margin-top: 30px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .hero-links a {
+        text-decoration: none;
+      }
+
+      .hero-links a::after {
+        padding-left: 5px;
+        color: var(--accent);
+        content: "↗";
+      }
+
+      .section {
+        display: grid;
+        grid-template-columns: minmax(140px, 0.7fr) minmax(0, 2fr);
+        gap: clamp(28px, 8vw, 90px);
+        padding: 58px 0 62px;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-label {
+        margin: 7px 0 0;
+      }
+
+      .section-content > :first-child {
+        margin-top: 0;
+      }
+
+      .section-content p {
+        margin: 0 0 17px;
+        color: var(--muted);
+      }
+
+      .section-content strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .entry + .entry {
+        margin-top: 30px;
+      }
+
+      .entry-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 20px;
+      }
+
+      .entry-heading h3 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .entry-date {
+        color: var(--subtle);
+        font-size: 12px;
+      }
+
+      .entry-meta {
+        margin-top: 4px !important;
+        color: var(--subtle) !important;
+        font-size: 13px;
+      }
+
+      .entry-description {
+        margin: 12px 0 0 !important;
+      }
+
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tag-list li {
+        padding: 5px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: #c3c0b9;
+        font-size: 12px;
+      }
+
+      .skill-group + .skill-group {
+        margin-top: 24px;
+      }
+
+      .skill-group h3 {
+        margin: 0 0 11px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .language-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 24px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .language-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--text);
+      }
+
+      .language-list span {
+        color: var(--subtle);
+        font-size: 12px;
+        text-align: right;
+      }
+
+      .contact {
+        padding-bottom: 84px;
+      }
+
+      .contact h2 {
+        margin: 0 0 10px;
+        font-family: var(--serif);
+        font-size: clamp(27px, 4vw, 36px);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 25px;
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 22px 0 30px;
+        border-top: 1px solid var(--line);
+        color: var(--subtle);
+        font-size: 11px;
+      }
+
+      @media (max-width: 600px) {
+        .shell {
+          width: min(100% - 36px, 920px);
+        }
+
+        .topbar {
+          min-height: 70px;
+        }
+
+        .nav {
+          gap: 17px;
+          font-size: 11px;
+        }
+
+        .hero {
+          min-height: 460px;
+          padding: 72px 0;
+        }
+
+        .section {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding: 40px 0 45px;
+        }
+
+        .section-label {
+          margin: 0;
+        }
+
+        .language-list {
+          grid-template-columns: 1fr;
+        }
+
+        footer {
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="monogram" href="#home" aria-label="Afnan Arif, home">A</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="shell hero" id="home" aria-labelledby="intro-title">
+        <p class="eyebrow">Software developer · Dubai, UAE</p>
+        <h1 id="intro-title">Afnan Arif</h1>
+        <p class="hero-copy">
+          I build thoughtful web experiences and digital products, bringing ideas to life
+          with code and care.
+        </p>
+        <p class="location">Currently learning, building, and growing.</p>
+        <div class="hero-links" aria-label="Social links">
+          <a href="mailto:afnanariflive@gmail.com">Email</a>
+          <a href="https://github.com/afnanariflive" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/afnan-arif" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </section>
+
+      <section class="shell section" id="about" aria-labelledby="about-title">
+        <h2 class="section-label" id="about-title">A little about me</h2>
+        <div class="section-content">
+          <p>
+            I’m a software developer based in Dubai, interested in creating useful,
+            approachable digital experiences. My work spans web development and software,
+            with a focus on turning practical problems into clear, considered solutions.
+          </p>
+          <p>
+            I’m currently studying for a bachelor’s degree in Information Technology,
+            majoring in Computer Science, while gaining hands-on experience as a software
+            developer intern.
+          </p>
+        </div>
+      </section>
+
+      <section class="shell section" id="experience" aria-labelledby="experience-title">
+        <h2 class="section-label" id="experience-title">Experience</h2>
+        <div class="section-content">
+          <article class="entry">
+            <div class="entry-heading">
+              <h3>Software Developer Intern</h3>
+              <span class="entry-date">Jan 2026 — Present</span>
+            </div>
+            <p class="entry-meta">A5 · Part-time · Remote</p>
+            <p class="entry-description">
+              Contributing to web and digital product development, building practical
+              solutions, and helping improve user experiences.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell section" id="background" aria-labelledby="background-title">
+        <h2 class="section-label" id="background-title">Background</h2>
+        <div class="section-content">
+          <article class="entry">
+            <div class="entry-heading">
+              <h3>Bachelor of Information Technology</h3>
+              <span class="entry-date">2022 — Present</span>
+            </div>
+            <p class="entry-meta">Computer Science major · Murdoch University Dubai</p>
+          </article>
+          <article class="entry">
+            <div class="entry-heading">
+              <h3>Cambridge International A Levels</h3>
+              <span class="entry-date">2020 — 2022</span>
+            </div>
+            <p class="entry-meta">GEMS Education</p>
+          </article>
+          <article class="entry">
+            <div class="entry-heading">
+              <h3>Cambridge IGCSE</h3>
+              <span class="entry-date">2010 — 2020</span>
+            </div>
+            <p class="entry-meta">The Apple International School · Dubai</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell section" id="skills" aria-labelledby="skills-title">
+        <h2 class="section-label" id="skills-title">Tools &amp; skills</h2>
+        <div class="section-content">
+          <div class="skill-group">
+            <h3>Languages</h3>
+            <ul class="tag-list">
+              <li>C</li>
+              <li>C++</li>
+              <li>Java</li>
+              <li>Python</li>
+              <li>JavaScript</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Web &amp; software</h3>
+            <ul class="tag-list">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>React</li>
+              <li>Node.js</li>
+              <li>APIs</li>
+              <li>Object-oriented programming</li>
+              <li>Databases</li>
+              <li>Testing &amp; debugging</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Also interested in</h3>
+            <ul class="tag-list">
+              <li>Digital products &amp; UX</li>
+              <li>Git &amp; GitHub</li>
+              <li>AI tools</li>
+              <li>Content creation</li>
+              <li>Video editing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell section" id="certifications" aria-labelledby="certifications-title">
+        <h2 class="section-label" id="certifications-title">Learning</h2>
+        <div class="section-content">
+          <article class="entry">
+            <div class="entry-heading">
+              <h3>One Million Prompters</h3>
+              <span class="entry-date">Jun 2026</span>
+            </div>
+            <p class="entry-meta">Dubai Future Foundation</p>
+          </article>
+          <article class="entry">
+            <div class="entry-heading">
+              <h3>GED Credential</h3>
+              <span class="entry-date">Aug 2022</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell section" id="languages" aria-labelledby="languages-title">
+        <h2 class="section-label" id="languages-title">Languages</h2>
+        <div class="section-content">
+          <ul class="language-list">
+            <li>English <span>Native / bilingual</span></li>
+            <li>Hindi <span>Professional working</span></li>
+            <li>Urdu <span>Professional working</span></li>
+            <li>Japanese <span>Elementary</span></li>
+            <li>Arabic <span>Elementary</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="shell section contact" id="contact" aria-labelledby="contact-title">
+        <h2 class="section-label" id="contact-title">Say hello</h2>
+        <div class="section-content">
+          <h2>Have something in mind?</h2>
+          <p>I’m always happy to connect and talk about thoughtful ideas and digital products.</p>
+          <div class="contact-links">
+            <a href="mailto:afnanariflive@gmail.com">afnanariflive@gmail.com</a>
+            <a href="https://linkedin.com/in/afnan-arif" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/afnanariflive" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <span>Designed &amp; built with care by Afnan Arif.</span>
+      <span>Dubai, United Arab Emirates</span>
+    </footer>
+  </body>
+</html>
